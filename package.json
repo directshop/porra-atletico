@@ -1,0 +1,17 @@
+{
+  "name": "porra-atletico",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Quiniela del Atlético de Madrid para un grupo de amigos (Cloudflare Workers + D1)",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "test": "node --test --disable-warning=ExperimentalWarning test/worker.test.mjs",
+    "db:local": "wrangler d1 migrations apply porra-atleti --local",
+    "db:remote": "wrangler d1 migrations apply porra-atleti --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

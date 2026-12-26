@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "porra-atleti",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "porra-atleti",
+      "database_id": "5d3d100d-f052-48b0-95d7-46306f2e1229",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Cada 15 min mira si toca sincronizar con ESPN (el propio worker decide si llama o no).
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true }
+}
